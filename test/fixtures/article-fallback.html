@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trail Conditions – Example Ridge Hiking Club</title>
+</head>
+<body>
+<!-- A common real-world failure: a cookie-consent dialog is open, and the site set
+     aria-hidden="true" on the whole app wrapper. Readability skips aria-hidden
+     subtrees, so it only finds the consent text. extractArticle must notice the
+     tiny result and fall back to walking <main>. -->
+<div id="app" aria-hidden="true">
+  <nav class="topbar"><a href="/">NAVLINK Home</a> <a href="/trails">NAVLINK Trails</a> <a href="/join">NAVLINK Join</a></nav>
+  <main>
+    <h1>Trail Conditions</h1>
+    <div class="share"><a href="#">Share</a></div>
+    <ul class="cards">
+      <li class="card"><h3>North Loop</h3>
+        <p>The north loop is open, but the lower creek crossing is running high after last week's rain, so expect wet boots and use the log bridge further upstream.</p></li>
+      <li class="card"><h3>Summit Ridge</h3>
+        <p>Snow remains above the second saddle and the path is icy in the early morning. Microspikes are strongly recommended until at least the middle of the month.</p></li>
+      <li class="card"><h3>Lake Trail</h3>
+        <p>A fallen tree blocks the trail near the old boathouse. Volunteers plan to clear it on Saturday morning; walkers can detour along the shore path in the meantime.</p></li>
+      <li class="card"><h3>Forest Road</h3>
+        <p>The access road is graded and passable for ordinary cars. Parking at the trailhead fills by nine on weekends, so arrive early or use the overflow lot by the ranger station.</p></li>
+    </ul>
+    <aside class="tip">ADTEXT Become a member and get ten percent off at partner outdoor shops.</aside>
+  </main>
+  <footer class="sitefooter">FOOTERTEXT Example Ridge Hiking Club, volunteers since forever.</footer>
+</div>
+<div role="dialog" aria-modal="true" class="consent">
+  <p>CONSENTTEXT We use cookies to remember your preferences and to understand how the site is used. You can change your choice at any time.</p>
+  <button>Accept all</button> <button>Reject</button>
+</div>
+</body>
+</html>
