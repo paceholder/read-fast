@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Shot 5 – options</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .opt { position: absolute; inset: 0; background: #f6f5f2; padding: 30px 48px; display: grid;
+    grid-template-columns: 1.25fr 1fr; gap: 26px; align-content: start; }
+  .head { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; }
+  .head img { width: 34px; height: 34px; }
+  .head h2 { margin: 0; font-size: 24px; letter-spacing: -.02em; }
+  .head > span { color: #888; font-size: 14px; margin-left: 4px; }
+  .card { background: #fff; border-radius: 12px; box-shadow: 0 0 0 1px #e7e4de; padding: 6px 22px; }
+  .card h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: #8a857c; margin: 16px 0 4px; }
+  .row { display: flex; align-items: center; gap: 16px; padding: 11px 0; border-top: 1px solid #f0eee9; font-size: 15px; }
+  .card h3 + .row { border-top: 0; }
+  .row .l { width: 150px; font-weight: 600; }
+  .row .l small { display: block; font-weight: 400; color: #999; font-size: 12px; margin-top: 2px; }
+  .row .v { min-width: 70px; text-align: right; color: #444; font-variant-numeric: tabular-nums; }
+  .sl { flex: 1; height: 4px; background: #e4e1db; border-radius: 2px; position: relative; }
+  .sl b { position: absolute; left: 0; top: 0; bottom: 0; background: var(--red); border-radius: 2px; }
+  .sl i { position: absolute; top: 50%; width: 18px; height: 18px; border-radius: 50%; background: #fff;
+    box-shadow: 0 0 0 1px #ccc, 0 1px 3px rgba(0,0,0,.2); transform: translate(-50%, -50%); }
+  .ends { display: flex; flex: 1; gap: 10px; align-items: center; font-size: 12px; color: #999; }
+  .seg { display: inline-flex; background: #efede8; border-radius: 8px; padding: 3px; gap: 2px; }
+  .seg span { padding: 6px 12px; border-radius: 6px; font-size: 14px; color: #555; }
+  .seg span.on { background: #fff; color: #111; box-shadow: 0 1px 2px rgba(0,0,0,.12); font-weight: 600; }
+  .tog { width: 40px; height: 23px; border-radius: 12px; background: var(--red); position: relative; flex: none; margin-left: auto; }
+  .tog::after { content: ""; position: absolute; right: 3px; top: 3px; width: 17px; height: 17px; border-radius: 50%; background: #fff; }
+  .tog.off { background: #d6d3cc; } .tog.off::after { right: auto; left: 3px; }
+  .note { font-size: 13px; color: #777; line-height: 1.5; padding: 0 0 14px; }
+  .priv { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; line-height: 1.5; color: #444; padding: 14px 0; }
+  .priv b { color: #111; }
+  .shield { width: 26px; height: 26px; flex: none; border-radius: 50%; background: #e9f4ec; color: #2e7d46;
+    display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+  .serif { font-family: var(--serif); }
+</style></head>
+<body><div class="shot">
+  <div class="cap">
+    <h1>Your pace, your rhythm.</h1>
+    <p>Tune speed, timing, rewind and blur. No account. Nothing leaves your browser.</p>
+  </div>
+  <div class="win">
+    <div class="chrome"><div class="dots"><i></i><i></i><i></i></div>
+      <div class="tab"><span class="fav" style="background:none"><img src="../icon.svg" width="14" height="14"></span>Spotread – Options</div>
+      <div class="bar"><span class="nav">‹ › ↻</span><div class="url">Spotread  ·  Options</div>
+        <span class="ext"><img src="../icon.svg"></span></div></div>
+    <div class="view"><div class="opt">
+      <div class="head"><img src="../icon.svg"><h2>Sp<span class="r">o</span>tread</h2><span>Settings sync with your Chrome profile</span></div>
+      <div class="card">
+        <h3>Reading</h3>
+        <div class="row"><span class="l">Speed</span><span class="sl"><b style="width:28%"></b><i style="left:28%"></i></span><span class="v">350 wpm</span></div>
+        <div class="row"><span class="l">Rhythm<small>word timing</small></span>
+          <span class="ends">steady<span class="sl"><b style="width:40%"></b><i style="left:40%"></i></span>varied</span></div>
+        <div class="row"><span class="l">Context blur</span><span class="sl"><b style="width:40%"></b><i style="left:40%"></i></span><span class="v">1.2</span></div>
+        <div class="row"><span class="l">Rewind on pause<small>to sentence start</small></span><span class="tog"></span></div>
+        <div class="row"><span class="l">Font</span><span class="seg"><span class="on">Atkinson</span><span class="serif">Georgia</span><span>System</span></span></div>
+        <div class="row"><span class="l">Theme</span><span class="seg"><span class="on">Dark</span><span>Light</span></span></div>
+      </div>
+      <div>
+        <div class="card">
+          <h3>Selection bubble</h3>
+          <div class="row"><span class="l">Show bubble</span><span class="seg"><span class="on">Always</span><span>With Alt</span><span>Off</span></span></div>
+          <div class="note">Optional. Shows <b style="color:#222">Sp<span class="r">o</span>tread</b> over text you select. Chrome asks for permission first; you can turn it off for any site.</div>
+        </div>
+        <div class="card" style="margin-top:18px">
+          <h3>Privacy</h3>
+          <div class="priv"><span class="shield">✓</span><span><b>No data collected.</b> No account, no analytics, no servers. Text is processed on your device and never sent anywhere.</span></div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+</div>
+<script src="common.js"></script>
+</body></html>

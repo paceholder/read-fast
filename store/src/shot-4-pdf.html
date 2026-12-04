@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Shot 4 – PDF</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .win { left: 330px; width: 880px; }
+  .file { justify-content: center; padding: 18px 0 0; display: flex; gap: 10px; align-items: center; font-size: 14px; color: #b8b8c2; }
+  .file .ic { width: 22px; height: 28px; border-radius: 3px; background: #e8e8ec; position: relative; }
+  .file .ic::after { content: "PDF"; position: absolute; left: -3px; bottom: 4px; background: var(--red); color: #fff;
+    font: 700 7.5px/1 var(--sans); padding: 2px 3px; border-radius: 2px; }
+  .file small { color: #77777f; }
+  .reader .hint { padding-top: 8px; }
+  .strip { font-size: 70px; }
+  /* the PDF page */
+  .pdf { position: absolute; left: 62px; top: 250px; width: 340px; height: 470px; background: #fff; border-radius: 4px;
+    box-shadow: 0 24px 60px rgba(40,30,15,.28), 0 0 0 1px rgba(0,0,0,.06); transform: rotate(-4deg);
+    padding: 30px 28px; font: 7.6px/1.5 var(--serif); color: #333; overflow: hidden; }
+  .pdf h3 { font: 700 15px/1.25 var(--serif); margin: 0 0 6px; text-align: center; }
+  .pdf .au { text-align: center; font-size: 8.5px; color: #666; margin-bottom: 12px; }
+  .pdf .abs { font-size: 7.8px; margin: 0 14px 12px; }
+  .pdf .cols { columns: 2; column-gap: 16px; text-align: left; hyphens: auto; }
+  .pdf .cols p { margin: 0 0 6px; }
+  .pdf .hi { background: rgba(232, 56, 46, .16); box-shadow: 0 0 0 1px rgba(232,56,46,.35); }
+  .pdf .num { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center; font-size: 8px; color: #999; }
+</style></head>
+<body><div class="shot">
+  <div class="cap">
+    <h1>PDFs too.</h1>
+    <p>Open a PDF or drop one in. Page numbers, headers and hyphens are cleaned up.</p>
+  </div>
+  <div class="win">
+    <div class="chrome"><div class="dots"><i></i><i></i><i></i></div>
+      <div class="tab"><span class="fav" style="background:none"><img src="../icon.svg" width="14" height="14"></span>Spotread – reading-study.pdf</div>
+      <div class="bar"><span class="nav">‹ › ↻</span><div class="url">Spotread</div>
+        <span class="ext"><img src="../icon.svg"></span></div></div>
+    <div class="view">
+      <div class="reader" style="background:#0f0f13">
+        <div class="file"><span class="ic"></span>reading-study.pdf <small>· 14 pages · 6,240 words</small></div>
+        <div class="hint">Hold <kbd>Space</kbd> / mouse to read · tap to toggle · <kbd>↑</kbd><kbd>↓</kbd> speed · <kbd>Esc</kbd> close</div>
+        <div class="stage"><div class="reticle"></div>
+          <div class="strip" data-mode="play" data-cur="3" data-focus="0.5"
+            data-text="readers made fewer regressions when the text was"></div></div>
+        <div class="rbar"><span class="state">reading</span>
+          <span class="track"><b style="width:22%"></b><i style="left:22%"></i></span>
+          <span>300 wpm · 17 min left</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="pdf">
+    <h3>Eye Movements and Comprehension in Serial Word Presentation</h3>
+    <div class="au">A. Author, B. Author · Journal of Reading Research</div>
+    <div class="abs"><b>Abstract.</b> We compared normal reading with rapid serial presentation of single words at several rates. Comprehension remained close to baseline at moderate rates and declined at higher rates, particularly for complex sentences.</div>
+    <div class="cols">
+      <p>1. Introduction. Reading involves a sequence of fixations and saccades. A notable share of eye movements are regressions, in which the reader returns to earlier words to resolve ambiguity or repair misunderstanding.</p>
+      <p>Presenting words one at a time removes the need for saccades, but it also removes the opportunity to look back. <span class="hi">In our study, readers made fewer regressions when the text was presented serially,</span> yet comprehension of difficult passages declined.</p>
+      <p>2. Method. Forty participants read twelve passages under four conditions. Rates were adjusted per participant to their measured baseline, and comprehension was assessed with multiple-choice questions after each passage.</p>
+      <p>3. Results. At moderate rates, comprehension scores did not differ reliably from normal reading. Above roughly five hundred words per minute, scores dropped, and the drop was larger for syntactically complex sentences than for simple ones.</p>
+      <p>4. Discussion. Allowing readers to pause, and to see the surrounding sentence again, may recover part of the lost benefit of regressions.</p>
+    </div>
+    <div class="num">3</div>
+  </div>
+</div>
+<script src="common.js"></script>
+</body></html>

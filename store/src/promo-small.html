@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Small promo tile</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  body { background: radial-gradient(420px 260px at 50% 38%, #26262e 0%, #111116 75%); color: #fff; }
+  .wrap { position: relative; width: 440px; height: 280px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 38px; padding-bottom: 6px; }
+  .wm { font: 800 70px/1 var(--sans); letter-spacing: -0.045em; white-space: nowrap; }
+  .wm .p { color: var(--red); position: relative; display: inline-block; }
+  /* reader reticle around the focus letter */
+  .wm .p::before, .wm .p::after { content: ""; position: absolute; left: 50%; width: 3px; height: 18px;
+    background: #6e6e7a; transform: translateX(-50%); border-radius: 1px; }
+  .wm .p::before { top: -12px; } .wm .p::after { bottom: -20px; }
+  .tag { font-size: 21px; color: #b9b9c3; letter-spacing: -0.01em; font-weight: 500; }
+  .tag b { color: #fff; font-weight: 650; }
+</style></head>
+<body><div class="wrap">
+  <div class="wm">Sp<span class="p">o</span>tread</div>
+  <div class="tag"><b>Speed reading</b> for the web &amp; PDF</div>
+</div>
+<script src="common.js"></script>
+</body></html>

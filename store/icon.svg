@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- Spotread icon. 96x96 art centered in a 128x128 canvas (16px transparent padding),
+       per Chrome Web Store icon guidelines: the reader's red focus letter between its two
+       focus ticks. The "s" is the Atkinson Hyperlegible Bold glyph (SIL Open Font
+       License, see src/reader/fonts/OFL.txt). -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#25252c"/>
+      <stop offset="1" stop-color="#141418"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="96" height="96" rx="24" fill="url(#bg)"/>
+  <rect x="16.5" y="16.5" width="95" height="95" rx="23.5" fill="none" stroke="#ffffff" stroke-opacity=".1"/>
+  <rect x="62" y="21" width="4" height="10" rx="2" fill="#8d8d99"/>
+  <rect x="62" y="97" width="4" height="10" rx="2" fill="#8d8d99"/>
+  <path d="M64 85.5Q56.83 85.5 51.6 82.86Q46.37 80.23 43.98 75.12L54.61 71.25Q55.52 73.8 58.11 75.08Q60.7 76.36 64.25 76.36Q67.3 76.36 69.64 75.41Q71.99 74.46 71.99 72.57Q71.99 71.25 70.59 70.34Q69.19 69.44 65.65 68.86L58.32 67.62Q52.39 66.64 48.68 63.59Q44.97 60.54 44.97 55.43Q44.97 51.15 47.57 48.27Q50.16 45.38 54.44 43.94Q58.73 42.5 63.75 42.5Q69.6 42.5 74.59 44.6Q79.57 46.7 81.88 51.56L71.33 55.43Q70.75 53.21 68.61 52.43Q66.47 51.64 63.67 51.64Q56.92 51.64 56.92 54.94Q56.92 56.17 58.07 56.96Q59.22 57.74 61.94 58.23L69.52 59.63Q76.93 60.95 80.48 63.51Q84.02 66.06 84.02 71.17Q84.02 75.94 81.3 79.16Q78.58 82.37 74.05 83.93Q69.52 85.5 64 85.5Z" fill="#ea3b2f"/>
+</svg>

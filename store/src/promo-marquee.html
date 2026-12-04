@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Marquee promo tile</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  body { background: radial-gradient(900px 560px at 78% 50%, #2a2a33 0%, #131318 62%, #0e0e12 100%); color: #fff; }
+  .wrap { position: relative; width: 1400px; height: 560px; }
+  .left { position: absolute; left: 100px; top: 0; bottom: 0; width: 620px; display: flex; flex-direction: column;
+    justify-content: center; }
+  .brand { display: flex; align-items: center; gap: 16px; font: 750 30px var(--sans); letter-spacing: -0.03em; color: #fff; }
+  .brand img { width: 54px; height: 54px; margin: -5px; }
+  h1 { font: 800 56px/1.06 var(--sans); letter-spacing: -0.04em; margin: 34px 0 0; }
+  h1 .dim { color: #8f8f9b; }
+  .chips { display: flex; gap: 8px; margin-top: 36px; }
+  .chips span { font-size: 15px; color: #d2d2da; padding: 8px 13px; white-space: nowrap; border-radius: 999px; background: rgba(255,255,255,.06);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.10); }
+  .chips span b { color: var(--red); font-weight: 700; margin-right: 6px; }
+  .panel { position: absolute; right: 100px; top: 80px; width: 560px; height: 400px; border-radius: 20px;
+    background: #0b0b0e; box-shadow: 0 40px 80px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.07); overflow: hidden; }
+  .panel .reader { background: transparent; }
+  .panel .strip { font-size: 72px; }
+  .panel .reticle { height: 160px; }
+</style></head>
+<body><div class="wrap">
+  <div class="left">
+    <div class="brand"><img src="../icon.svg"><span>Sp<span class="r">o</span>tread</span></div>
+    <h1>Read articles and PDFs<br><span class="dim">faster, comfortably.</span></h1>
+    <div class="chips"><span><b>●</b>Hold to read</span><span><b>↺</b>Rewind on pause</span><span><b>¶</b>PDF support</span><span><b>✓</b>Free, no tracking</span></div>
+  </div>
+  <div class="panel">
+    <div class="reader">
+      <div class="stage"><div class="reticle"></div>
+        <div class="strip" data-mode="play" data-cur="0" data-text="reading"></div></div>
+      <div class="rbar"><span class="state">reading</span>
+        <span class="track"><b style="width:46%"></b><i style="left:46%"></i></span><span>320 wpm</span></div>
+    </div>
+  </div>
+</div>
+<script src="common.js"></script>
+</body></html>

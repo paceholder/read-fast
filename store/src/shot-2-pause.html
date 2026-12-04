@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Shot 2 – pause</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .page { padding: 46px 120px; font: 19px/1.7 var(--serif); color: #2a2a2a; }
+  .page h2 { font: 700 34px/1.2 var(--serif); margin: 0 0 18px; }
+  .rew { position: absolute; left: 50%; top: calc(50% + 86px); transform: translateX(-50%); font-size: 15px;
+    color: #9a9aa4; display: flex; gap: 8px; align-items: center; letter-spacing: .01em; }
+  .rew span { color: var(--red); font-size: 20px; }
+  .strip { font-size: 40px; }
+</style></head>
+<body><div class="shot">
+  <div class="cap">
+    <h1>Pause, and the whole line comes back.</h1>
+    <p>It rewinds to the start of the sentence, so you never lose the thread.</p>
+  </div>
+  <div class="win">
+    <div class="chrome"><div class="dots"><i></i><i></i><i></i></div>
+      <div class="tab"><span class="fav"></span>Why we read the way we do</div>
+      <div class="bar"><span class="nav">‹ › ↻</span><div class="url">example-journal.com/essays/how-we-read</div>
+        <span class="ext"><img src="../icon.svg"></span></div></div>
+    <div class="view">
+      <div class="page"><h2>Why we read the way we do</h2>
+        <p>Most of us read the way we were taught as children: the eyes jump along a line of text, stop for a moment, jump again, and sometimes slide back to check a word we already passed.</p></div>
+      <div class="reader">
+        <div class="hint">Hold <kbd>Space</kbd> / mouse to read · tap to toggle · <kbd>↑</kbd><kbd>↓</kbd> speed · <kbd>Esc</kbd> close</div>
+        <div class="x">×</div>
+        <div class="stage"><div class="reticle"></div>
+          <div class="rew"><span>↺</span> rewound to the start of the sentence</div>
+          <div class="strip" data-mode="pause" data-blur="2" data-cur="11"
+            data-text="and sometimes slide back to check a word we already passed.¶ Rapid serial visual presentation takes a different approach. Instead of moving your eyes to the words, the words come to your eyes."></div></div>
+        <div class="rbar"><span class="state">paused</span>
+          <span class="track"><b style="width:41%"></b><i style="left:41%"></i></span>
+          <span>350 wpm · 2 min left</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="common.js"></script>
+</body></html>

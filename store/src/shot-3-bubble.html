@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Shot 3 – bubble</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .page { position: absolute; inset: 0; background: #fff; padding: 40px 0 0; }
+  .col { width: 680px; margin: 0 auto; font: 19px/1.72 var(--serif); color: #262626; position: relative; }
+  .kicker { font: 600 12px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: #a0522d; }
+  .col h2 { font: 700 36px/1.18 var(--serif); margin: 8px 0 10px; letter-spacing: -.01em; }
+  .by { font: 14px var(--sans); color: #888; margin-bottom: 26px; }
+  .col p { margin: 0 0 20px; }
+  .sel { background: #b3d4fc; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .cursor { position: absolute; width: 18px; }
+</style></head>
+<body><div class="shot">
+  <div class="cap">
+    <h1>Select text. Click <span style="white-space:nowrap">Sp<span class="r">o</span>tread.</span></h1>
+    <p>Or use the right-click menu, the toolbar button, or <span class="kbd" style="color:#333;background:#fff;border-color:#bbb">Alt</span>+<span class="kbd" style="color:#333;background:#fff;border-color:#bbb">Shift</span>+<span class="kbd" style="color:#333;background:#fff;border-color:#bbb">R</span>.</p>
+  </div>
+  <div class="win">
+    <div class="chrome"><div class="dots"><i></i><i></i><i></i></div>
+      <div class="tab"><span class="fav"></span>The quiet economics of attention</div>
+      <div class="bar"><span class="nav">‹ › ↻</span><div class="url">example-magazine.com/long-reads/attention</div>
+        <span class="ext"><img src="../icon.svg"></span></div></div>
+    <div class="view"><div class="page"><div class="col">
+      <div class="kicker">Long read</div>
+      <h2>The quiet economics of attention</h2>
+      <div class="by">12 min read</div>
+      <p>Every morning starts the same way: a queue of newsletters, a few saved articles, and a report that was due yesterday. None of it is hard to understand. There is simply a lot of it.</p>
+      <p><span class="sel" id="sel">Most of the time we spend reading is not spent moving our eyes. It is spent understanding. But on a busy day, even a small saving on every line adds up, and a calm, steady pace can make a long inbox feel shorter.</span></p>
+      <p>The trick is not to read everything faster. It is to choose what deserves a slower read, and to move through the rest with less friction.</p>
+      <div class="bubble" id="bub">Sp<span class="p">o</span>tread</div>
+    </div></div></div>
+  </div>
+</div>
+<script src="common.js"></script>
+<script>
+  // place the bubble centered above the first line of the selection, as the product does
+  const r = document.getElementById('sel').getClientRects()[0], col = document.querySelector('.col').getBoundingClientRect();
+  const all = document.getElementById('sel').getBoundingClientRect();
+  const b = document.getElementById('bub');
+  b.style.left = (all.left + all.width / 2 - col.left) + 'px';
+  b.style.top = (r.top - col.top) + 'px';
+</script>
+</body></html>

@@ -1,0 +1,84 @@
+/* Copyright (c) 2026 Dimitry Pinaev. SPDX-License-Identifier: MIT */
+/* Shared styles for the store images. Rendered by store/render.mjs at fixed viewport sizes. */
+:root {
+  --red: #e8382e;
+  --ink: #16161b;
+  --paper: #efe9df;
+  --paper-2: #e6dfd2;
+  --muted: #6d6a64;
+  --overlay: #0f0f13;
+  --word: #f2f2f2;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Inter, Roboto, "Helvetica Neue", sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { font-family: var(--sans); color: var(--ink); background: var(--paper); overflow: hidden;
+  -webkit-font-smoothing: antialiased; }
+.r { color: var(--red); }
+
+/* ---------- screenshot frame: caption + browser window ---------- */
+.shot { position: relative; width: 1280px; height: 800px;
+  background: radial-gradient(1200px 500px at 50% -10%, #f7f3ec 0%, var(--paper) 60%, var(--paper-2) 100%); }
+.cap { position: absolute; left: 0; right: 0; top: 46px; text-align: center; }
+.cap h1 { margin: 0; font-size: 46px; font-weight: 750; letter-spacing: -0.025em; line-height: 1.1; }
+.cap p { margin: 12px 0 0; font-size: 22px; color: var(--muted); letter-spacing: -0.005em; }
+
+.win { position: absolute; left: 90px; top: 186px; width: 1100px; height: 584px; border-radius: 14px;
+  overflow: hidden; background: #fff;
+  box-shadow: 0 30px 70px rgba(40, 30, 15, .22), 0 6px 16px rgba(40, 30, 15, .12), 0 0 0 1px rgba(0,0,0,.08); }
+.chrome { height: 74px; background: #dfe1e5; position: relative; }
+.chrome .dots { position: absolute; left: 16px; top: 15px; display: flex; gap: 8px; }
+.chrome .dots i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; display: block; }
+.chrome .dots i:nth-child(2) { background: #febc2e; } .chrome .dots i:nth-child(3) { background: #28c840; }
+.chrome .tab { position: absolute; left: 86px; top: 7px; height: 29px; width: 250px; background: #fff;
+  border-radius: 9px 9px 0 0; font-size: 12.5px; color: #333; padding: 8px 14px; white-space: nowrap; overflow: hidden;
+  display: flex; gap: 8px; align-items: center; }
+.chrome .tab .fav { width: 14px; height: 14px; border-radius: 3px; background: #c9ccd1; flex: none; }
+.chrome .bar { position: absolute; left: 0; right: 0; top: 36px; height: 38px; background: #fff;
+  display: flex; align-items: center; padding: 0 12px; gap: 12px; border-bottom: 1px solid #e3e3e3; }
+.chrome .nav { color: #888; font-size: 16px; letter-spacing: 10px; }
+.chrome .url { flex: 1; height: 27px; border-radius: 14px; background: #f1f3f4; font-size: 13px; color: #555;
+  display: flex; align-items: center; padding: 0 14px; }
+.chrome .ext { width: 20px; height: 20px; border-radius: 4px; }
+.chrome .ext img { width: 20px; height: 20px; display: block; }
+.view { position: absolute; top: 74px; left: 0; right: 0; bottom: 0; overflow: hidden; }
+
+/* ---------- reader overlay (recreates the product UI) ---------- */
+.reader { position: absolute; inset: 0; background: rgba(15, 15, 19, .975); color: #ddd;
+  display: flex; flex-direction: column; }
+.reader .hint { text-align: center; padding: 16px; font-size: 14px; color: #85858f; }
+.reader .hint kbd, .kbd { font: 12.5px var(--sans); border: 1px solid #4a4a55; border-bottom-width: 2px;
+  border-radius: 5px; padding: 1px 6px; color: #c4c4cc; background: #1e1e25; }
+.reader .x { position: absolute; top: 10px; right: 16px; color: #777; font-size: 26px; line-height: 1; }
+.stage { flex: 1; position: relative; overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent); }
+.reticle { position: absolute; left: 50%; top: 50%; width: 2px; height: 150px; transform: translate(-50%, -50%); }
+.reticle::before, .reticle::after { content: ""; position: absolute; left: 0; width: 2px; height: 22px; background: #555560; }
+.reticle::before { top: 0; } .reticle::after { bottom: 0; }
+.strip { position: absolute; top: 50%; left: 0; white-space: nowrap; font: 76px/1 var(--serif);
+  transform: translate(0, -50%); }
+.strip .w { display: inline-block; padding: 0 .16em; color: #dcdcdc; }
+.strip .w.pe { margin-right: 1.4em; }
+.strip .w.cur { color: #fff; }
+.strip .w.cur .p { color: var(--red); }
+.strip.paused .w.cur { text-decoration: underline 3px var(--red); text-underline-offset: .2em; text-decoration-skip-ink: none; }
+.rbar { display: flex; gap: 18px; align-items: center; padding: 16px 28px 22px; font-size: 14px; color: #9a9aa4;
+  font-variant-numeric: tabular-nums; }
+.rbar .state { color: var(--red); min-width: 60px; font-weight: 600; }
+.rbar .track { flex: 1; height: 4px; border-radius: 2px; background: #33333b; position: relative; }
+.rbar .track b { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; background: #77777f; }
+.rbar .track i { position: absolute; top: 50%; width: 14px; height: 14px; border-radius: 50%; background: #d8d8de;
+  transform: translate(-50%, -50%); }
+
+/* ---------- "Spotread" bubble ---------- */
+.bubble { position: absolute; padding: 9px 15px; border: 2px solid var(--ink); border-radius: 11px; background: #fff;
+  color: var(--ink); font: 650 17px/1 var(--sans); letter-spacing: -.01em; white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(0,0,0,.16); transform: translate(-50%, calc(-100% - 15px)); }
+.bubble .p { color: var(--red); }
+.bubble::before, .bubble::after { content: ""; position: absolute; left: 50%; transform: translateX(-50%); border: solid transparent; }
+.bubble::before { top: 100%; border-width: 12px 10px 0; border-top-color: var(--ink); }
+.bubble::after { top: calc(100% - 1px); border-width: 9px 8px 0; border-top-color: #fff; }
+
+/* ---------- wordmark ---------- */
+.mark { font-weight: 800; letter-spacing: -0.035em; }
