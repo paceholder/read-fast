@@ -1,0 +1,17 @@
+{
+  "name": "spotread",
+  "version": "0.1.0",
+  "private": true,
+  "description": "RSVP speed reader",
+  "license": "MIT",
+  "author": "Dimitry Pinaev",
+  "homepage": "https://github.com/paceholder/spotread#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/paceholder/spotread.git"
+  },
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"test/unit/**/*.test.{js,mjs}\""
+  }
+}
