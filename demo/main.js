@@ -1,6 +1,7 @@
 // Copyright (c) 2026 Dimitry Pinaev. SPDX-License-Identifier: MIT
-// Demo page: an input textarea and the reader.
+// Demo page: an input textarea, a "page" that mirrors it, and the selection bubble.
 import { openReader } from '../src/reader/Reader.js';
+import { installBubble } from '../src/bubble/bubble.js';
 import { storage, KEY } from '../src/platform/storage-web.js';
 
 const DEFAULT_TEXT = `Most of us read the way we were taught as children: the eyes jump along a line of text, stop for a moment, jump again, and sometimes slide back to check a word we already passed. Each stop is called a fixation, and each jump is called a saccade. During a saccade we see almost nothing, so a surprising part of reading time is spent simply moving the eyes around.
@@ -17,6 +18,7 @@ Finally, ask yourself honestly: did you understand what you just read, or did yo
 
 const $ = id => document.getElementById(id);
 const input = $('input'), wpmIn = $('wpm'), rewindIn = $('rewind'), blurIn = $('blur'), rhythmIn = $('rhythm');
+const page = $('page');
 
 let settings = await storage.load();
 
@@ -42,7 +44,17 @@ wpmIn.addEventListener('change', () => update({ wpm: Math.max(100, Math.min(1200
 rewindIn.addEventListener('change', () => update({ rewind: rewindIn.checked }));
 blurIn.addEventListener('change', () => update({ blur: +blurIn.value }));
 rhythmIn.addEventListener('change', () => update({ rhythm: +rhythmIn.value }));
-input.addEventListener('input', () => storage.save({ text: input.value }));
+input.addEventListener('input', () => { storage.save({ text: input.value }); renderPage(); });
+
+// Mirror the input into the static page, one <p> per paragraph.
+function renderPage() {
+  page.replaceChildren(...input.value.split(/\n\s*\n/).map(t => t.trim()).filter(Boolean).map(t => {
+    const p = document.createElement('p');
+    p.textContent = t;
+    return p;
+  }));
+}
+renderPage();
 
 function read(text) {
   openReader({
@@ -56,6 +68,9 @@ $('readBtn').addEventListener('click', () => {
   const s = input.selectionStart, e = input.selectionEnd;
   read(e > s ? input.value.slice(s, e) : input.value);
 });
+
+// The demo shows the bubble for any selection (the extension defaults to minWords 5).
+installBubble({ onRead: read, minWords: 1 });
 
 // For tests and debugging.
 window.spotread = { read };

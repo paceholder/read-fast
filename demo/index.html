@@ -14,11 +14,18 @@
   .controls label { display: flex; gap: .4rem; align-items: center; }
   button { font-size: 1rem; padding: .55rem 1.2rem; cursor: pointer; }
   kbd { border: 1px solid #aaa; border-radius: 3px; padding: 0 .3em; font-size: .85em; background: #f4f4f4; }
+  /* Static page that mirrors the input (stands in for an arbitrary web page) */
+  #page { font: 18px/1.65 Georgia, serif; color: #1d1d1d; background: #fbfaf7; border: 1px solid #e6e2d8;
+    border-radius: 6px; padding: 1.5rem 2rem; }
+  #page p { margin: 0 0 1em; }
+  #page p:last-child { margin-bottom: 0; }
+  #page:empty::before { content: "Type something in the input above."; color: #aaa; font-style: italic; }
 </style>
 </head>
 <body>
   <h1>Spotread — RSVP demo</h1>
-  <p class="sub">Select part of the text (or nothing, to read all of it) and press <b>Read</b>.</p>
+  <p class="sub">Edit the input below. The page further down shows the same text: select any part of it
+    and click the <b>Spotread</b> bubble, like the browser extension.</p>
 
   <h2>Input</h2>
   <textarea id="input" spellcheck="false" aria-label="Text to read"></textarea>
@@ -37,6 +44,9 @@
     click a word to jump · <kbd>↑</kbd><kbd>↓</kbd> speed · <kbd>Esc</kbd> close ·
     ⚙ for font, theme and timing
   </p>
+
+  <h2>Page</h2>
+  <article id="page"></article>
 
   <script type="module" src="main.js"></script>
 </body>

@@ -103,3 +103,24 @@ test('long text opens fast and stays centered after seeking far (virtualized)', 
   assert.ok(Math.abs(o.dx) <= 1, `after seek: offset ${o.dx}`);
   await page.close();
 });
+
+test('selection on the page shows the Spotread bubble, which opens the reader', async () => {
+  const page = await browser.newPage({ viewport: { width: 1200, height: 800 } });
+  await page.goto(base);
+  const p = page.locator('#page p').nth(1);
+  await p.scrollIntoViewIfNeeded();
+  await p.click({ clickCount: 3 });   // triple-click selects the paragraph (fires mouseup)
+  await page.waitForFunction(() => {
+    const pop = document.querySelector('spotread-bubble')?.shadowRoot?.querySelector('.pop');
+    return pop && getComputedStyle(pop).display !== 'none';
+  }, null, { timeout: 2000 });
+  const pop = await page.evaluate(() => {
+    const r = document.querySelector('spotread-bubble').shadowRoot.querySelector('.pop').getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  });
+  await page.mouse.click(pop.x, pop.y);
+  await page.waitForFunction(() => !!document.querySelector('spotread-reader')?.shadowRoot?.querySelector('dialog[open]'));
+  const first = await page.evaluate(() => document.querySelector('spotread-reader').shadowRoot.querySelector('.w.cur').textContent);
+  assert.equal(first, 'Rapid');
+  await page.close();
+});
