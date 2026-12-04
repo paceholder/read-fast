@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spotread – RSVP demo</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 880px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+  h1 { font-size: 1.4rem; margin-bottom: .25rem; }
+  .sub { color: #666; margin-top: 0; }
+  h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: #888; margin: 2rem 0 .5rem; }
+  textarea { width: 100%; height: 180px; box-sizing: border-box; padding: .75rem; font: 16px/1.55 Georgia, serif; }
+  .controls { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; margin: .75rem 0; }
+  .controls label { display: flex; gap: .4rem; align-items: center; }
+  button { font-size: 1rem; padding: .55rem 1.2rem; cursor: pointer; }
+  kbd { border: 1px solid #aaa; border-radius: 3px; padding: 0 .3em; font-size: .85em; background: #f4f4f4; }
+</style>
+</head>
+<body>
+  <h1>Spotread — RSVP demo</h1>
+  <p class="sub">Select part of the text (or nothing, to read all of it) and press <b>Read</b>.</p>
+
+  <h2>Input</h2>
+  <textarea id="input" spellcheck="false" aria-label="Text to read"></textarea>
+
+  <div class="controls">
+    <button id="readBtn">Read ▶</button>
+    <label>Speed <input id="wpm" type="number" min="100" max="1200" step="25"> wpm</label>
+    <label><input id="rewind" type="checkbox"> Rewind on pause</label>
+    <label>Blur <input id="blur" type="range" min="0" max="3" step="0.1"></label>
+    <label title="How much word duration varies with length, rarity and punctuation">Rhythm
+      <small>steady</small><input id="rhythm" type="range" min="0" max="1" step="0.05"><small>varied</small></label>
+  </div>
+  <p class="sub">
+    In the reader: <b>hold</b> mouse or <kbd>Space</kbd> to read, release to pause ·
+    <b>tap</b> to toggle play/pause · wheel / <kbd>←</kbd><kbd>→</kbd> scroll the line ·
+    click a word to jump · <kbd>↑</kbd><kbd>↓</kbd> speed · <kbd>Esc</kbd> close ·
+    ⚙ for font, theme and timing
+  </p>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

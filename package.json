@@ -12,6 +12,13 @@
   },
   "type": "module",
   "scripts": {
-    "test": "node --test \"test/unit/**/*.test.{js,mjs}\""
+    "build": "node scripts/build.mjs",
+    "test": "node --test \"test/unit/**/*.test.{js,mjs}\"",
+    "test:e2e": "node --test \"test/e2e/**/*.test.{js,mjs}\"",
+    "watch": "node scripts/build.mjs --watch"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.65.2"
   }
 }

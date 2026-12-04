@@ -1,0 +1,111 @@
+/* Copyright (c) 2026 Dimitry Pinaev. SPDX-License-Identifier: MIT */
+/* Spotread overlay. Lives in a shadow root (adoptedStyleSheets), so page CSS
+   cannot reach in. Units: px / em only — rem would follow the host page's root size. */
+:host { all: initial; }
+
+.rf {
+  --bg: #141417;          /* opaque: no page texture behind the words; contrast is exact */
+  --fg: #e8e6e1;          /* current word: soft white, not #fff (14.7:1 on bg) */
+  --ctx: #c9c6bf;         /* context line */
+  --muted: #8f8a80;       /* UI text, 5.3:1 */
+  --red: #f2463c;         /* focus letter, 5.0:1 on bg */
+  --tick: #4d4a45;
+  --panel: #1f1f23;
+  --line: #34332f;
+  --kbd: #26262a;
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; box-sizing: border-box;
+  background: var(--bg); color: var(--fg);
+  display: none; flex-direction: column;
+  font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  user-select: none; -webkit-user-select: none; overflow: hidden;
+  color-scheme: dark;
+}
+.rf[open] { display: flex; }
+.rf::backdrop { background: transparent; }
+.rf.light {
+  --bg: #f7f4ec;   /* warm off-white */
+  --fg: #2b2a27; --ctx: #4a4843; --muted: #6f6a60; --red: #c62a22;
+  --tick: #c4beb2; --panel: #fffdf8; --line: #ddd7ca; --kbd: #ece7dc;
+  color-scheme: light;
+}
+.rf *, .rf *::before, .rf *::after { box-sizing: border-box; }
+.rf:focus { outline: none; }
+
+.top { display: flex; align-items: center; gap: 8px; padding: 10px 12px 6px; min-height: 48px; }
+.title { flex: 0 1 30%; min-width: 0; color: var(--muted); font-size: 13px; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis; }
+.hint { flex: 1; text-align: center; font-size: 13px; color: var(--muted); }
+.top .spacer { flex: 0 1 30%; }
+kbd { border: 1px solid var(--line); border-radius: 3px; padding: 0 .3em; font: inherit; font-size: .9em;
+  background: var(--kbd); color: var(--fg); }
+button { font: inherit; color: var(--muted); background: none; border: 0; cursor: pointer; border-radius: 6px; }
+button:hover { color: var(--fg); }
+button:focus-visible, input:focus-visible, select:focus-visible, .stage:focus-visible {
+  outline: 2px solid var(--red); outline-offset: 2px; }
+.icon { width: 36px; height: 36px; font-size: 22px; line-height: 1; display: grid; place-items: center; }
+.close { font-size: 28px; }
+
+/* Settings popover */
+.panel { position: absolute; top: 52px; right: 12px; z-index: 2; width: 280px; max-width: calc(100% - 24px);
+  padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .35); display: grid; grid-template-columns: auto 1fr; gap: 10px 12px;
+  align-items: center; font-size: 14px; color: var(--fg); }
+.panel[hidden] { display: none; }
+.panel label { color: var(--muted); }
+.panel input[type=range] { width: 100%; accent-color: var(--red); }
+.panel input[type=checkbox] { accent-color: var(--red); justify-self: start; width: 16px; height: 16px; }
+.panel select, .panel input[type=number] { font: inherit; color: var(--fg); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 6px; padding: 3px 6px; }
+.panel input[type=number] { width: 80px; }
+.speed { display: flex; align-items: center; gap: 6px; color: var(--muted); }
+.seg { display: flex; gap: 4px; }
+.seg button { padding: 3px 10px; border: 1px solid var(--line); color: var(--fg); }
+.seg button[aria-pressed=true] { border-color: var(--red); }
+
+/* Stage: the strip moves under a fixed reticle */
+.stage { flex: 1; position: relative; overflow: hidden; cursor: pointer; touch-action: none; outline: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+          mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent); }
+.reticle { position: absolute; left: 50%; top: 50%; width: 2px; height: 2.6em; transform: translate(-50%, -50%);
+  font-size: clamp(28px, 5vw, 56px); pointer-events: none; }
+.reticle::before, .reticle::after { content: ""; position: absolute; left: 0; width: 2px; height: .35em;
+  background: var(--tick); }
+.reticle::before { top: -.1em; } .reticle::after { bottom: -.1em; }
+
+.strip { position: absolute; top: 50%; left: 0; white-space: nowrap; line-height: 1;
+  font-size: clamp(28px, 5vw, 56px); font-weight: 400; transform: translate(0, -50%); will-change: transform;
+  font-kerning: normal; }
+/* Slightly positive tracking: isolated words with no line context benefit from a bit of
+   extra letter separation (crowding), especially at large sizes. */
+.rf[data-font=atkinson] .strip { font-family: "Spotread Atkinson", "Atkinson Hyperlegible", system-ui, sans-serif;
+  letter-spacing: .02em; }
+.rf[data-font=georgia] .strip { font-family: Georgia, "Times New Roman", serif; letter-spacing: .01em; }
+.rf[data-font=system] .strip { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  letter-spacing: .015em; }
+
+.w { display: inline-block; padding: 0 .16em; color: var(--ctx); opacity: 0; transition: opacity .25s, filter .25s; }
+.w.pe { margin-right: 1.4em; }               /* paragraph end */
+.w.cur { color: var(--fg); }
+.w.cur .p { color: var(--red); }
+.strip:not(.playing) .w.cur { text-decoration: underline 2px var(--red); text-underline-offset: .18em; }
+.strip.playing .w { transition: none !important; }
+.strip.playing .w:not(.cur) { opacity: 0 !important; }
+.strip.playing .w.cur { opacity: 1 !important; filter: none !important; }
+
+.bar { display: flex; gap: 16px; align-items: center; padding: 14px 24px 20px; font-size: 14px; color: var(--muted); }
+.pos { flex: 1; min-width: 60px; accent-color: var(--red); }
+.info { min-width: 15em; text-align: right; font-variant-numeric: tabular-nums; }
+.state { min-width: 4.5em; color: var(--red); }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 640px) {
+  .hint { display: none; }
+  .info { min-width: 0; }
+  .bar { padding: 10px 14px 16px; gap: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w, .strip { transition: none !important; }
+}
