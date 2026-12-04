@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spotread – Settings</title>
+  <link rel="icon" href="icons/icon-32.png">
+  <link rel="stylesheet" href="page.css">
+  <style>
+    #welcome { border-color: color-mix(in srgb, var(--red) 45%, var(--line)); }
+    #welcome ol { margin: 0 0 16px; padding-left: 22px; }
+    #welcome li { margin: 0 0 8px; }
+    .offer { display: flex; gap: 16px; align-items: center; justify-content: space-between;
+      padding: 14px 16px; margin: 0 0 18px; border: 1px solid var(--line); border-radius: 10px; }
+    .offer p { margin: 6px 0 0; }
+    .offer button { flex: none; }
+    .offer-done { margin: 0 0 18px; padding: 10px 14px; border-radius: 10px;
+      background: color-mix(in srgb, #2e9d57 12%, transparent); }
+    .bubble-sample { display: inline-block; padding: 1px 8px; border: 2px solid currentColor; border-radius: 8px;
+      font-size: 13px; line-height: 1.4; white-space: nowrap; }
+    #bubble-card.flash { outline: 2px solid var(--red); outline-offset: 4px; transition: outline-color 1.5s; }
+    .grid { display: grid; grid-template-columns: 150px 1fr; gap: 14px 16px; align-items: center; }
+    .grid > label { font-weight: 600; }
+    .grid .ends { display: flex; align-items: center; gap: 10px; }
+    .grid .ends small { flex: none; }
+    #wpm { width: 100px; }
+    fieldset { border: 0; padding: 0; margin: 0; }
+    fieldset label { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; }
+    fieldset label input { margin-top: 4px; }
+    #denylist { min-height: 100px; font-family: var(--mono); font-size: 13px; }
+    #saved { transition: opacity .3s; }
+    #saved.hide { opacity: 0; }
+    @media (max-width: 520px) { .grid { grid-template-columns: 1fr; gap: 6px; } .grid > label { margin-top: 8px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="brand">
+      <img src="icons/icon-128.png" alt="">
+      <div>
+        <h1>Sp<span class="r">o</span>tread</h1>
+        <p>RSVP speed reader. Settings are synced with your Chrome profile.</p>
+      </div>
+    </header>
+
+    <section id="welcome" class="card" hidden>
+      <h2>Welcome! Here is how it works</h2>
+      <div id="bubbleOffer" class="offer">
+        <div>
+          <strong>Show a <span class="bubble-sample">Sp<span class="r">o</span>tread</span> button when you select text?</strong>
+          <p class="hint">Chrome will ask for access to all sites, because the button has to appear on every page.
+            Spotread never sends anything anywhere. You can turn it off any time below.</p>
+        </div>
+        <button id="enableBubble" class="primary" type="button">Turn on the bubble</button>
+      </div>
+      <p id="bubbleOn" class="offer-done" hidden>✓ The <strong>Spotread</strong> bubble is on. Select a few words on any page to see it.</p>
+      <ol>
+        <li><strong>Start reading:</strong> select text on any page and press <kbd id="shortcut1">Alt+Shift+R</kbd>,
+          or click the Spotread toolbar button, or right-click → <em>Read selection with Spotread</em>.
+          With nothing selected, Spotread reads the page’s main article.</li>
+        <li><strong>Hold to read:</strong> hold the mouse button or <kbd>Space</kbd> — words play while you hold
+          and pause when you let go. A short tap toggles play/pause for long texts.</li>
+        <li><strong>When paused</strong>, the whole line appears around the current word and jumps back to the start
+          of the sentence. Use <kbd>←</kbd> <kbd>→</kbd> or the mouse wheel to move, <kbd>↑</kbd> <kbd>↓</kbd> for speed,
+          <kbd>Esc</kbd> to close.</li>
+        <li><strong>PDFs:</strong> press the shortcut on a PDF tab, or drop a PDF on the <a href="reader.html" target="_blank">reader page</a>.</li>
+      </ol>
+      <div class="row">
+        <button id="tryIt" class="primary" type="button">Try it — 20-second sample</button>
+        <button id="dismiss" type="button">Got it</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Reading</h2>
+      <form id="settings" class="grid" autocomplete="off">
+        <label for="wpm">Speed</label>
+        <div class="row"><input id="wpm" name="wpm" type="number" min="100" max="1200" step="25"> <span class="muted">words per minute</span></div>
+
+        <label for="rhythm">Rhythm</label>
+        <div class="ends"><small>steady</small><input id="rhythm" name="rhythm" type="range" min="0" max="1" step="0.05"><small>varied</small></div>
+
+        <label for="blur">Context blur</label>
+        <div class="ends"><small>none</small><input id="blur" name="blur" type="range" min="0" max="3" step="0.1"><small>strong</small></div>
+
+        <label for="rewind">Rewind</label>
+        <label class="row" style="font-weight:400"><input id="rewind" name="rewind" type="checkbox"> Jump back to the sentence start on pause</label>
+
+        <label for="font">Font</label>
+        <select id="font" name="font">
+          <option value="atkinson">Atkinson Hyperlegible</option>
+          <option value="georgia">Georgia (serif)</option>
+          <option value="system">System sans-serif</option>
+        </select>
+
+        <label for="theme">Reader theme</label>
+        <select id="theme" name="theme">
+          <option value="dark">Dark</option>
+          <option value="light">Light</option>
+        </select>
+      </form>
+      <p class="hint" style="margin:14px 0 0">
+        <button id="tryIt2" class="link" type="button">Try these settings</button>
+        <span id="saved" class="hide"> · Saved</span>
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Keyboard shortcut</h2>
+      <p style="margin:0 0 8px">Current shortcut: <kbd id="shortcut2">Alt+Shift+R</kbd></p>
+      <p class="hint" style="margin:0">Change it at <button id="shortcuts" class="link" type="button">chrome://extensions/shortcuts</button>.</p>
+    </section>
+
+    <section id="bubble-card" class="card">
+      <h2>“Spotread” bubble on selections</h2>
+      <p class="muted" style="margin-top:0">Shows a small button above text you select on any page. Off by default.</p>
+      <fieldset id="bubble">
+        <legend class="hint" hidden>Bubble mode</legend>
+        <label><input type="radio" name="bubble" value="never"> <span><strong>Off</strong><br><small>Use the shortcut, toolbar button or right-click menu.</small></span></label>
+        <label><input type="radio" name="bubble" value="alt"> <span><strong>Only while holding Alt</strong><br><small>Select text with <kbd>Alt</kbd> held down to see the bubble.</small></span></label>
+        <label><input type="radio" name="bubble" value="always"> <span><strong>Always</strong><br><small>Every selection of a few words or more.</small></span></label>
+      </fieldset>
+      <p id="bubbleNote" class="hint" style="margin:10px 0 0">
+        Turning it on asks for permission to “read and change data on all websites”: the bubble has to run on every page
+        to notice selections. Spotread never sends page content anywhere.
+      </p>
+      <p id="bubbleError" class="notice" hidden style="margin:12px 0 0"></p>
+
+      <h2 style="margin-top:20px">Sites without the bubble</h2>
+      <p class="hint" style="margin-top:0">One site per line, e.g. <code>docs.google.com</code>. Subdomains are included.</p>
+      <textarea id="denylist" spellcheck="false" aria-label="Sites without the bubble"></textarea>
+      <div class="row" style="margin-top:10px">
+        <button id="saveDeny" type="button">Save list</button>
+        <span id="denySaved" class="hint"></span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Privacy</h2>
+      <p style="margin:0">Spotread works entirely on your device. It makes no network requests of its own,
+        has no analytics, and stores only these settings (synced by Chrome). Text you read is never stored beyond the
+        current browser session.</p>
+    </section>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

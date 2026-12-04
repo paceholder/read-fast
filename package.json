@@ -2,7 +2,7 @@
   "name": "spotread",
   "version": "0.1.0",
   "private": true,
-  "description": "RSVP speed reader",
+  "description": "RSVP speed reader: demo page and Chrome extension",
   "license": "MIT",
   "author": "Dimitry Pinaev",
   "homepage": "https://github.com/paceholder/spotread#readme",
@@ -15,7 +15,8 @@
     "build": "node scripts/build.mjs",
     "test": "node --test \"test/unit/**/*.test.{js,mjs}\"",
     "test:e2e": "node --test \"test/e2e/**/*.test.{js,mjs}\"",
-    "watch": "node scripts/build.mjs --watch"
+    "watch": "node scripts/build.mjs --watch",
+    "package": "npm run build && rm -f spotread.zip && cd dist/ext && zip -qr ../../spotread.zip . -x '.*'"
   },
   "devDependencies": {
     "@mozilla/readability": "^0.6.0",

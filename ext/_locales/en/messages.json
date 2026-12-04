@@ -1,0 +1,25 @@
+{
+  "extName": {
+    "message": "Spotread – RSVP Speed Reader for Web & PDF",
+    "description": "Extension name shown in the Chrome Web Store and chrome://extensions."
+  },
+  "extShortName": {
+    "message": "Spotread"
+  },
+  "extDescription": {
+    "message": "Speed reading with RSVP: one word at a time, hold to read, rewind on pause. For web pages and PDF. Free, no account, no tracking.",
+    "description": "Max 132 characters."
+  },
+  "actionTitle": {
+    "message": "Spotread: read selection or article (Alt+Shift+R)"
+  },
+  "commandRead": {
+    "message": "Read selection, or the whole article"
+  },
+  "menuReadSelection": {
+    "message": "Read selection with Spotread"
+  },
+  "menuBubbleSettings": {
+    "message": "Spotread bubble on selections…"
+  }
+}

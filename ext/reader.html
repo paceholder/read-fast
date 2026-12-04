@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spotread</title>
+  <link rel="icon" href="icons/icon-32.png">
+  <link rel="stylesheet" href="page.css">
+  <style>
+    #drop {
+      display: grid; place-items: center; align-content: center; gap: 6px; text-align: center;
+      min-height: 150px; padding: 20px;
+      border: 2px dashed var(--line); border-radius: var(--radius);
+      cursor: pointer;
+    }
+    #drop.over { border-color: var(--red); background: color-mix(in srgb, var(--red) 6%, transparent); }
+    #drop strong { font-size: 16px; }
+    #status { min-height: 1.5em; margin: 0 0 12px; }
+    #progress { width: 100%; height: 6px; accent-color: var(--red); }
+    #last { margin: 0 0 16px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="brand">
+      <img src="icons/icon-128.png" alt="">
+      <div>
+        <h1>Sp<span class="r">o</span>tread</h1>
+        <p>Read a PDF, a text file or pasted text, one word at a time.</p>
+      </div>
+    </header>
+
+    <div id="notice" class="notice" hidden role="alert"></div>
+
+    <div id="last" class="row" hidden>
+      <button id="again" class="primary" type="button">Read again</button>
+      <span id="lastTitle" class="muted"></span>
+    </div>
+
+    <p id="status" class="muted" aria-live="polite"></p>
+    <progress id="progress" hidden></progress>
+
+    <section class="card">
+      <h2>Open a file</h2>
+      <label id="drop" tabindex="0">
+        <strong>Drop a PDF or .txt file here</strong>
+        <span class="muted">or click to choose one. Files are read locally and never uploaded.</span>
+        <input id="file" type="file" accept=".pdf,application/pdf,.txt,.md,text/plain,text/markdown" hidden>
+      </label>
+    </section>
+
+    <section class="card">
+      <h2>Paste text</h2>
+      <textarea id="paste" placeholder="Paste any text here…" aria-label="Text to read"></textarea>
+      <div class="row" style="margin-top:10px">
+        <button id="readPaste" class="primary" type="button">Read</button>
+        <small><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>Enter</kbd></small>
+      </div>
+    </section>
+
+    <p class="hint"><a href="options.html" target="_blank">Settings and shortcuts</a></p>
+  </main>
+  <script type="module" src="reader.js"></script>
+</body>
+</html>

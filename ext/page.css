@@ -1,0 +1,112 @@
+/* Copyright (c) 2026 Dimitry Pinaev. SPDX-License-Identifier: MIT */
+/* Shared styles for the extension's own pages (options.html, reader.html).
+   System fonts only; no remote resources. */
+
+:root {
+  color-scheme: light dark;
+  --bg: #f7f7f5;
+  --panel: #ffffff;
+  --ink: #1a1a1f;
+  --muted: #6b6b73;
+  --line: #e3e3df;
+  --red: #e0342b;
+  --red-ink: #ffffff;
+  --focus: #2f6fea;
+  --warn-bg: #fff6e0;
+  --warn-line: #f0d48a;
+  --radius: 12px;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111115;
+    --panel: #1a1a20;
+    --ink: #ececef;
+    --muted: #9a9aa3;
+    --line: #2c2c34;
+    --warn-bg: #2a2416;
+    --warn-line: #5a4a20;
+  }
+}
+
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
+
+header.brand { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+header.brand img { width: 40px; height: 40px; }
+header.brand h1 { font-size: 22px; margin: 0; letter-spacing: -.01em; }
+header.brand p { margin: 0; color: var(--muted); font-size: 14px; }
+.r { color: var(--red); }
+
+section.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin: 0 0 16px;
+}
+section.card > h2 { font-size: 16px; margin: 0 0 12px; }
+.muted { color: var(--muted); }
+small, .hint { color: var(--muted); font-size: 13px; }
+
+kbd {
+  font: 12px var(--mono);
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--bg);
+}
+
+button, .button {
+  font: inherit;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  cursor: pointer;
+}
+button:hover { border-color: var(--muted); }
+button.primary { background: var(--red); border-color: var(--red); color: var(--red-ink); }
+button.primary:hover { filter: brightness(1.08); }
+button.link { border: 0; background: none; padding: 0; color: var(--focus); font-weight: 500; text-decoration: underline; }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+input[type="text"], input[type="number"], textarea, select {
+  font: inherit;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 7px 10px;
+}
+textarea { width: 100%; min-height: 140px; resize: vertical; }
+input[type="range"] { accent-color: var(--red); width: 100%; }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--red); }
+
+.notice {
+  border: 1px solid var(--warn-line);
+  background: var(--warn-bg);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 0 0 16px;
+}
+.notice p { margin: 0 0 8px; }
+.notice p:last-child { margin-bottom: 0; }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+[hidden] { display: none !important; }
+
+@media (max-width: 520px) {
+  main { padding-top: 20px; }
+  section.card { padding: 16px; }
+}
