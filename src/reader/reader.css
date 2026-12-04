@@ -25,7 +25,7 @@
 .rf::backdrop { background: transparent; }
 .rf.light {
   --bg: #f7f4ec;   /* warm off-white */
-  --fg: #2b2a27; --ctx: #4a4843; --muted: #6f6a60; --red: #c62a22;
+  --fg: #2b2a27; --ctx: #4a4843; --muted: #6f6a60; --red: #d42a20;
   --tick: #c4beb2; --panel: #fffdf8; --line: #ddd7ca; --kbd: #ece7dc;
   color-scheme: light;
 }

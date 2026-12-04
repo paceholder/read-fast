@@ -3,7 +3,7 @@
   src: url("../../src/reader/fonts/AtkinsonHyperlegible-Regular.woff2") format("woff2"); }
 /* Shared styles for the store images. Rendered by store/render.mjs at fixed viewport sizes. */
 :root {
-  --red: #e8382e;
+  --red: #d42a20;
   --ink: #16161b;
   --paper: #efe9df;
   --paper-2: #e6dfd2;

@@ -9,7 +9,8 @@
   --ink: #1a1a1f;
   --muted: #6b6b73;
   --line: #e3e3df;
-  --red: #e0342b;
+  --red: #d42a20;          /* red on light backgrounds (4.7:1 on --bg) */
+  --red-solid: #d42a20;    /* button fill: white text on it is 5.1:1 */
   --red-ink: #ffffff;
   --focus: #2f6fea;
   --warn-bg: #fff6e0;
@@ -26,6 +27,7 @@
     --line: #2c2c34;
     --warn-bg: #2a2416;
     --warn-line: #5a4a20;
+    --red: #f2463c;        /* red on dark backgrounds (4.7:1 on --panel) */
   }
 }
 
@@ -76,7 +78,7 @@ button, .button {
   cursor: pointer;
 }
 button:hover { border-color: var(--muted); }
-button.primary { background: var(--red); border-color: var(--red); color: var(--red-ink); }
+button.primary { background: var(--red-solid); border-color: var(--red-solid); color: var(--red-ink); }
 button.primary:hover { filter: brightness(1.08); }
 button.link { border: 0; background: none; padding: 0; color: var(--focus); font-weight: 500; text-decoration: underline; }
 button:disabled { opacity: .5; cursor: default; }
