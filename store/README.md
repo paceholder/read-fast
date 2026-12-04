@@ -134,3 +134,36 @@ Edge accepts the same MV3 package. Publish there too:
       a PDF; enable the bubble in options).
 - [ ] In the description, "your Chrome profile" / "chrome://extensions" should read "your
       browser profile" / "edge://extensions" – adjust those two phrases for Edge.
+
+## Releasing updates
+
+1. Bump `version` in `ext/manifest.json` (for example `0.2.0`) and commit.
+2. Tag and push: `git tag -a v0.2.0 -m "Spotread 0.2.0" && git push origin v0.2.0`.
+3. The **Release** workflow checks that the tag matches the manifest version, runs all tests,
+   builds `spotread.zip` and attaches it to a GitHub release.
+
+To have it also upload the package and submit it for review, add these repository secrets
+(Settings → Secrets and variables → Actions):
+
+| Secret | Value |
+|---|---|
+| `CWS_EXTENSION_ID` | The item ID (32 letters) from the item's URL in the developer dashboard |
+| `CWS_PUBLISHER_ID` | Your publisher ID from the developer dashboard (Account page, or the ID in the dashboard URL) |
+| `CWS_CLIENT_ID`, `CWS_CLIENT_SECRET` | An OAuth client of type "Desktop app" in a Google Cloud project with the Chrome Web Store API enabled |
+| `CWS_REFRESH_TOKEN` | Generated once with `npx chrome-webstore-upload-keys`, using that client |
+
+Getting the OAuth values, following
+[chrome-webstore-upload-keys](https://github.com/fregante/chrome-webstore-upload-keys):
+
+1. In Google Cloud, create a project, open **Google Auth Platform → Get started**, and set it up.
+   With a personal Google account the audience is **External**: add yourself as a test user, then
+   **Publish app** to production, otherwise the refresh token expires after 7 days.
+2. Create an OAuth client of type **Desktop app**; note its client ID and secret.
+3. Enable the **Chrome Web Store API** for the project.
+4. Run `npx chrome-webstore-upload-keys` and follow the prompts to get the refresh token.
+
+The upload is a separate step from review: Google still reviews every update, and an upload
+fails while a previous version is still pending review.
+
+Without them, the upload step is skipped and you upload the zip from the release by hand.
+Every update still goes through store review before users get it.
